@@ -16,9 +16,11 @@
 
 1. 在 Vercel 匯入這個 GitHub repo（Framework 選 Next.js，其餘預設）。
 2. 專案的 **Storage** 分頁：
-   - 建立 **Blob** store 並連結到專案 → 自動加入 `BLOB_READ_WRITE_TOKEN`。
-     建立時若選 **Public**，請另外設定 `BLOB_ACCESS=public`（預設為 private）。
-   - 從 Marketplace 加入 **Upstash Redis** 並連結到專案 → 自動加入 `KV_REST_API_URL`、`KV_REST_API_TOKEN`。
+   - 建立 **Blob** store（`danielwatch-photos`，選 **Private**），並勾選
+     **Add a read-write token env var to this connection** → 加入 `BLOB_READ_WRITE_TOKEN`。
+     不需要設定 `BLOB_ACCESS`；只有 store 是 Public 時才設為 `public`。
+   - 連結 joshuawatch 使用的 **Upstash Redis**（免費方案只有一個資料庫，兩邊以 key 前綴分開）
+     → 自動加入 `KV_REST_API_URL`、`KV_REST_API_TOKEN`。
 3. **Settings → Environment Variables** 手動加入：
    - `ANTHROPIC_API_KEY`：到 <https://platform.claude.com/settings/keys> 建立
    - （選填）`APP_PASSWORD`：網站密碼
