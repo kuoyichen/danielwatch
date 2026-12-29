@@ -1,8 +1,10 @@
 import { redis } from "./redis";
 import type { WrongQuestion } from "./types";
 
-const INDEX_KEY = "wq:index"; // sorted set，score = 建立時間
-const itemKey = (id: string) => `wq:item:${id}`;
+// joshuawatch 使用同一個 Redis 時，它的資料放在 "wq:"；這裡用自己的前綴，兩邊互不影響。
+const PREFIX = "danielwatch:wq";
+const INDEX_KEY = `${PREFIX}:index`; // sorted set，score = 建立時間
+const itemKey = (id: string) => `${PREFIX}:item:${id}`;
 
 export async function saveQuestion(q: WrongQuestion): Promise<void> {
   const r = redis();
