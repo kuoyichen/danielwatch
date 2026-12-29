@@ -34,5 +34,7 @@ npm run dev
 
 ## 資料結構（Redis）
 
-- `wq:index`：sorted set，成員為錯題 id，分數為建立時間
-- `wq:item:{id}`：錯題 JSON（題目、分類、圖片位置、複習紀錄）
+- `danielwatch:wq:index`：sorted set，成員為錯題 id，分數為建立時間
+- `danielwatch:wq:item:{id}`：錯題 JSON（題目、分類、圖片位置、複習紀錄）
+
+所有 key 都以 `danielwatch:` 開頭，因此可以和 joshuawatch 共用同一個 Redis，資料不會混在一起。
